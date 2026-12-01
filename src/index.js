@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 function App() {
@@ -42,5 +42,33 @@ function App() {
   );
 }
 
+// useRef experiement
+
+function RefTest() {
+  const [text, setText] = useState("");
+  const counter = useRef(0);
+  const inputElement = useRef();
+
+  const send = () => {
+    counter.current += 1;
+    // inputElement.current.focus();
+    console.log(inputElement.current.value);
+    // console.log({ name: inputElement.current.value });
+  };
+
+  console.log(text, counter.current);
+  return (
+    <div>
+      <input type="text" ref={inputElement}></input>
+      <input
+        type="text"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      ></input>
+      <button onClick={send}>Send</button>
+    </div>
+  );
+}
+
 const root = createRoot(document.getElementById("root"));
-root.render(<App />);
+root.render(<RefTest />);
