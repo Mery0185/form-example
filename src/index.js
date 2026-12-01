@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 
 function App() {
-  const [data, setData] = useState({ name: "", code: "" });
+  const [data, setData] = useState({ login: "", psw: "" });
 
   const handleChange = (e) => {
     console.log(e.target.name);
@@ -24,16 +24,16 @@ function App() {
       <div>
         <input
           type="text"
-          value={data.name}
-          name="name"
+          value={data.login}
+          name="login"
           onChange={handleChange}
         ></input>
       </div>
       <div>
         <input
           type="text"
-          value={data.code}
-          name="code"
+          value={data.psw}
+          name="psw"
           onChange={handleChange}
         ></input>
       </div>
